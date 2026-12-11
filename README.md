@@ -1,7 +1,7 @@
 # Personal IT Portfolio Website
 
 ## About Me
-Hi! I'm [ILAGAY ANG PANGALAN MO], an IT student passionate about building web applications and tech projects. This portfolio showcases my work, skills, and experience.
+Hi! I'm Reniel Antonio, an IT student passionate about building web applications and tech projects. This portfolio showcases my work, skills, and experience.
 
 ## Built With
 - HTML5
