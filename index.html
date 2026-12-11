@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | MY PORTFOLIO</title>
+    <title>Portfolio | Reniel Antonio</title>
     <style>
         * {
             margin: 0;
@@ -52,11 +52,6 @@
             background: rgba(10, 10, 15, 0.8);
             backdrop-filter: blur(10px);
             z-index: 100;
-            animation: fadeInDown 1s ease;
-        }
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-30px); }
-            to { opacity: 1; transform: translateY(0); }
         }
         nav .logo {
             font-size: 1.5rem;
@@ -73,84 +68,79 @@
             position: relative;
             transition: color 0.3s;
         }
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
-            transition: width 0.3s ease;
-        }
-        nav a:hover {
-            color: #fff;
-        }
-        nav a:hover::after {
-            width: 100%;
-        }
+        nav a:hover { color: #fff; }
         section {
             min-height: 100vh;
             padding: 120px 5% 80px;
             max-width: 1200px;
             margin: 0 auto;
         }
-        #hero {
+        h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        h2 span {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        #personal-info {
             display: flex;
             align-items: center;
             gap: 4rem;
             flex-wrap: wrap;
-        }
-        .profile-container {
-            position: relative;
-            animation: float 6s ease-in-out infinite;
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
+            min-height: 100vh;
         }
         .profile-img {
-            width: 300px;
-            height: 300px;
+            width: 280px;
+            height: 280px;
             border-radius: 50%;
             object-fit: cover;
             border: 4px solid transparent;
             background: linear-gradient(#0a0a0f, #0a0a0f) padding-box,
                         linear-gradient(135deg, #3b82f6, #8b5cf6) border-box;
-            box-shadow: 0 0 40px rgba(59, 130, 246, 0.3);
         }
-        .hero-text {
+        .info-card {
             flex: 1;
             min-width: 350px;
-            animation: fadeInUp 1s ease;
         }
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(40px); }
-            to { opacity: 1; transform: translateY(0); }
+        .info-card h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
         }
-        .hero-text h1 {
-            font-size: clamp(2.5rem, 6vw, 4rem);
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-        }
-        .hero-text h1 span {
+        .info-card h1 span {
             background: linear-gradient(90deg, #3b82f6, #8b5cf6);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .hero-text p {
+        .info-card .role {
+            font-size: 1.2rem;
+            color: #93c5fd;
+            margin-bottom: 1.5rem;
+        }
+        .info-card p {
             color: #a0aec0;
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
             line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        .details-list p {
+            margin: 0.5rem 0;
+            color: #cbd5e0;
+        }
+        .details-list strong {
+            color: #93c5fd;
+            display: inline-block;
+            width: 140px;
         }
         .btn-group {
             display: flex;
             gap: 1rem;
+            margin-top: 1.5rem;
             flex-wrap: wrap;
         }
         .btn {
-            padding: 14px 32px;
+            padding: 10px 24px;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 600;
@@ -159,170 +149,91 @@
         .btn.primary {
             background: linear-gradient(135deg, #3b82f6, #8b5cf6);
             color: white;
-            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
-        }
-        .btn.primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(59, 130, 246, 0.5);
         }
         .btn.secondary {
             border: 2px solid #3b82f6;
-            color: #3b82f6;
-        }
-        .btn.secondary:hover {
-            background: #3b82f6;
-            color: white;
-        }
-        h2 {
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 4rem;
-            position: relative;
-        }
-        h2 span {
-            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-        }
-        .project-card {
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 20px;
-            padding: 2rem;
-            border: 1px solid rgba(59, 130, 246, 0.1);
-            transition: all 0.4s ease;
-            opacity: 0;
-            transform: translateY(50px);
-        }
-        .project-card.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .project-card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(59, 130, 246, 0.4);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            background: rgba(59, 130, 246, 0.05);
-        }
-        .project-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-            color: #fff;
-        }
-        .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-        }
-        .tech-tag {
-            background: rgba(59, 130, 246, 0.2);
             color: #93c5fd;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
         }
-        .project-card p {
-            color: #a0aec0;
-            font-size: 0.95rem;
-            margin-bottom: 1.2rem;
-        }
-        .project-links a {
-            color: #3b82f6;
-            text-decoration: none;
-            margin-right: 1.5rem;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-        .project-links a:hover {
-            color: #8b5cf6;
-        }
-        #skills {
-            background: linear-gradient(180deg, transparent, rgba(59, 130, 246, 0.02));
-        }
-        .skills-container {
+        .cert-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
         }
-        .skill-category {
-            background: rgba(255, 255, 255, 0.03);
-            padding: 2rem;
-            border-radius: 16px;
-            border: 1px solid rgba(59, 130, 246, 0.1);
+        .cert-card {
+            background: rgba(255,255,255,0.03);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(59,130,246,0.1);
             transition: transform 0.3s;
         }
-        .skill-category:hover {
-            transform: translateY(-5px);
+        .cert-card:hover { transform: translateY(-5px); border-color: rgba(59,130,246,0.3); }
+        .cert-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .cert-card p { color: #a0aec0; font-size: 0.9rem; margin: 0.3rem 0; }
+        .cert-card strong { color: #93c5fd; }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
         }
-        .skill-category h4 {
-            font-size: 1.1rem;
-            margin-bottom: 1.2rem;
-            color: #93c5fd;
+        .skill-group {
+            background: rgba(255,255,255,0.03);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(59,130,246,0.1);
         }
-        .skill-bar {
-            height: 6px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 3px;
+        .skill-group h4 { color: #93c5fd; margin-bottom: 1rem; }
+        .skill-group ul { list-style: none; color: #cbd5e0; }
+        .skill-group li { padding: 0.3rem 0; }
+        .exp-item {
+            background: rgba(255,255,255,0.03);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(59,130,246,0.1);
             margin-bottom: 1rem;
-            overflow: hidden;
         }
-        .skill-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
-            border-radius: 3px;
-            width: 0;
-            transition: width 1.5s ease-out;
-        }
-        .skill-category span {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 0.3rem;
-            font-size: 0.9rem;
-            color: #cbd5e0;
-        }
-        #contact {
+        .exp-item h4 { font-size: 1.05rem; }
+        .exp-item .sub { color: #93c5fd; font-size: 0.9rem; margin: 0.3rem 0; }
+        .exp-item p { color: #a0aec0; font-size: 0.9rem; line-height: 1.6; }
+        .contact-box {
+            background: rgba(255,255,255,0.03);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(59,130,246,0.1);
+            max-width: 500px;
+            margin: 0 auto;
             text-align: center;
         }
-        .contact-card {
-            background: rgba(255, 255, 255, 0.03);
-            padding: 3rem;
-            border-radius: 20px;
-            border: 1px solid rgba(59, 130, 246, 0.1);
-            max-width: 600px;
-            margin: 0 auto;
+        .contact-box p { margin: 0.7rem 0; color: #cbd5e0; }
+        .contact-box strong { color: #93c5fd; }
+        .contact-box input, .contact-box textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(59,130,246,0.2);
+            border-radius: 8px;
+            color: #fff;
         }
-        .contact-card p {
-            margin: 1rem 0;
-            font-size: 1.1rem;
-            color: #cbd5e0;
-        }
-        .contact-card strong {
-            color: #93c5fd;
+        .contact-box button {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 0.5rem;
         }
         footer {
             text-align: center;
             padding: 2rem;
             color: #4a5568;
-            font-size: 0.9rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
         }
         @media (max-width: 768px) {
-            nav a {
-                margin-left: 1rem;
-            }
-            #hero {
-                justify-content: center;
-                text-align: center;
-            }
-            .profile-img {
-                width: 220px;
-                height: 220px;
-            }
+            nav a { margin-left: 1rem; }
+            #personal-info { justify-content: center; text-align: center; }
         }
     </style>
 </head>
@@ -331,8 +242,7 @@
     <div class="bg-animation"></div>
     <script>
         const bg = document.querySelector('.bg-animation');
-        const count = 60;
-        for (let i = 0; i < count; i++) {
+        for (let i = 0; i < 60; i++) {
             const span = document.createElement('span');
             const size = Math.random() * 4 + 1;
             span.style.width = span.style.height = size + 'px';
@@ -344,104 +254,113 @@
     </script>
 
     <nav>
-        <div class="logo">RENIEL</div>
+        <div class="logo">HUMAN COMPUTER INTERACTION ITEC 80</div>
         <div>
-            <a href="#hero">Home</a>
-            <a href="#projects">Projects</a>
+            <a href="#personal-info">About Me</a>
+            <a href="#certifications">Certifications</a>
             <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
             <a href="#contact">Contact</a>
         </div>
     </nav>
 
-    <section id="hero">
-        <div class="profile-container">
+    <section id="personal-info">
+        <div>
             <img src="https://github.com/renielantonio111-png/portfolio/blob/main/reniel%20black.jpg?raw=true" alt="Profile Photo" class="profile-img">
         </div>
-        <div class="hero-text">
-            <h1>Hello, I'm <span>Reniel Antonio</span></h1>
-            <p>Aspiring IT Student • Web Developer • Tech Enthusiast<br>
-            I build beautiful, functional, and modern websites. Passionate about turning ideas into digital reality through clean code.</p>
+        <div class="info-card">
+            <h1>I'm <span>Reniel Antonio</span></h1>
+            <p class="role">Aspiring IT Student • Web Developer</p>
+            <p>I am a dedicated Information Technology student based in Metro Manila. I have a strong interest in web development, programming, and building tech solutions that help solve everyday problems. I am eager to learn, grow, and contribute to the IT industry.</p>
+            <div class="details-list">
+                <p><strong>Full Name:</strong> Reniel Antonio</p>
+                <p><strong>Location:</strong> Metro Manila, Philippines</p>
+                <p><strong>Education:</strong> Information Technology Student</p>
+                <p><strong>Email:</strong> reniel.antonio@email.com</p>
+            </div>
             <div class="btn-group">
-                <a href="#projects" class="btn primary">View My Work</a>
-                <a href="https://github.com/renielantonio111-png" target="_blank" class="btn secondary">GitHub</a>
+                <a href="https://github.com/renielantonio111-png" target="_blank" class="btn primary">GitHub</a>
+                <a href="#" class="btn secondary">LinkedIn</a>
+                <a href="#" class="btn secondary">Resume</a>
             </div>
         </div>
     </section>
 
-    <section id="projects">
-        <h2>📂 My <span>Projects</span></h2>
-        <div class="projects-grid">
+    <section id="certifications">
+        <h2>📜 My <span>Certifications</span></h2>
+        <div class="cert-grid">
+            <div class="cert-card">
+                <h3>🏆 LEVERAGING AI AGAINTS CYBERTHREATS</h3>
+                <p><strong>Issued by:</strong> Ethel Programming Computer Services</p>
+                <p><strong>Date Issued: OCT 23 </strong> 2026</p>
+            </div>
+            <div class="cert-card">
+                <h3>🏆 Cybersecurity Fundamentals</h3>
+                <p><strong>Issued by:UpskillTechPH</strong> </p>
+                <p><strong>Date Issued:SEP 29</strong> 2026</p>
             
-            <div class="project-card">
-                <h3>💰 Personal Budget Tracker</h3>
-                <div class="tech-stack">
-                    <span class="tech-tag">HTML</span>
-                    <span class="tech-tag">CSS</span>
-                    <span class="tech-tag">JavaScript</span>
-                </div>
-                <p>Track daily expenses and visualize your spending habits with clean, simple interface.</p>
-                <div class="project-links">
-                    <a href="#">Live Demo ↗</a>
-                    <a href="#">Source Code ↗</a>
-                </div>
+    <section id="skills">
+        <h2>🛠️ Technical <span>Skills</span></h2>
+        <div class="skills-grid">
+            <div class="skill-group">
+                <h4>Languages</h4>
+                <ul>
+                    <li>HTML5 & CSS3</li>
+                    <li>JavaScript</li>
+                    <li>Python</li>
+                    <li>C / C++</li>
+                </ul>
             </div>
-
-            <div class="project-card">
-                <h3>🔐 Arduino Security Alarm</h3>
-                <div class="tech-stack">
-                    <span class="tech-tag">Arduino</span>
-                    <span class="tech-tag">C++</span>
-                    <span class="tech-tag">Sensors</span>
-                </div>
-                <p>Affordable motion-sensor security system — reliable home protection anyone can build.</p>
-                <div class="project-links">
-                    <a href="#">Live Demo ↗</a>
-                    <a href="#">Source Code ↗</a>
-                </div>
+            <div class="skill-group">
+                <h4>Frameworks & Tools</h4>
+                <ul>
+                    <li>Git & GitHub</li>
+                    <li>Visual Studio Code</li>
+                    <li>Arduino IDE</li>
+                    <li>Responsive Web Design</li>
+                </ul>
             </div>
-
-            <div class="project-card">
-                <h3>🌐 Portfolio Website</h3>
-                <div class="tech-stack">
-                    <span class="tech-tag">HTML</span>
-                    <span class="tech-tag">CSS</span>
-                    <span class="tech-tag">GitHub Pages</span>
-                </div>
-                <p>The very website you're viewing right now — built from scratch with passion.</p>
-                <div class="project-links">
-                    <a href="#">Live Demo ↗</a>
-                    <a href="#">Source Code ↗</a>
-                </div>
+            <div class="skill-group">
+                <h4>Other Skills</h4>
+                <ul>
+                    <li>Basic Troubleshooting</li>
+                    <li>Computer Hardware</li>
+                    <li>Problem Solving</li>
+                    <li>Team Collaboration</li>
+                </ul>
             </div>
         </div>
     </section>
 
-    <section id="skills">
-        <h2>🛠️ My <span>Skills</span></h2>
-        <div class="skills-container">
-            <div class="skill-category">
-                <h4>Frontend</h4>
-                <span>HTML / CSS <span>90%</span></span>
-                <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
-                <span>JavaScript <span>60%</span></span>
-                <div class="skill-bar"><div class="skill-fill" data-width="60"></div></div>
-            </div>
-            <div class="skill-category">
-                <h4>Programming</h4>
-                <span>Python <span>70%</span></span>
-                <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
-                <span>C / C++ <span>65%</span></span>
-                <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
-            </div>
-            <div class="skill-category">
-                <h4>Tools & Others</h4>
-                <span>Git & GitHub <span>75%</span></span>
-                <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
-                <span>Arduino <span>60%</span></span>
-                <div class="skill-bar"><div class="skill-fill" data-width="60"></div></div>
-            </div>
+    <section id="experience">
+        <h2>💼 Experience & <span>Credentials</span></h2>
+        <div class="exp-item">
+            <h4>Information Technology Student</h4>
+            <p class="sub">Cavite State Bacoor Campus • Current</p>
+            <p>Relevant coursework: Computer Programming, Web Development, Computer Networks, and Systems Administration. Actively building practical projects and learning new technologies.</p>
+        </div>
+        <div class="exp-item">
+            <h4>Relevant Coursework & Training</h4>
+            <p class="sub">Various Learning Platforms</p>
+            <p>Completed self-paced learning modules in web development, basic programming, and computer fundamentals. Participated in school IT-related activities and workshops.</p>
         </div>
     </section>
 
     <section id="contact">
-        <h2>📬 Get In
+        <h2>📬 Get In <span>Touch</span></h2>
+        <div class="contact-box">
+            <p><strong>Email:</strong> reniel.antonio@email.com</p>
+            <p>Or send me a message below:</p>
+            <input type="text" placeholder="Your Name">
+            <input type="email" placeholder="Your Email">
+            <textarea rows="4" placeholder="Your Message"></textarea>
+            <button>Send Message</button>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Reniel Antonio. All rights reserved.
+    </footer>
+
+</body>
+</html>
