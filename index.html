@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My IT Portfolio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { line-height: 1.6; color: #333; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        #hero { padding: 60px 0; text-align: center; border-bottom: 1px solid #eee; }
+        #hero h1 { font-size: 2.5rem; color: #2d3748; }
+        #hero p { font-size: 1.2rem; color: #64748b; max-width: 700px; margin: 15px auto; }
+        .links { margin-top: 20px; }
+        .links a { margin: 0 10px; padding: 10px 20px; background: #3b82f6; color: white; border-radius: 5px; text-decoration: none; }
+        .links a:hover { background: #2563eb; }
+
+        section { padding: 50px 0; border-bottom: 1px solid #eee; }
+        h2 { font-size: 1.8rem; color: #1e293b; margin-bottom: 25px; border-left: 4px solid #3b82f6; padding-left: 10px; }
+        
+        .project-card { background: #f8fafc; padding: 20px; margin-bottom: 20px; border-radius: 8px; }
+        .project-card h3 { color: #1e40af; margin-bottom: 8px; }
+        .tech-stack { font-style: italic; color: #64748b; margin: 8px 0; }
+        
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .skill-category h4 { color: #3b82f6; margin-bottom: 10px; }
+        ul { list-style-position: inside; }
+
+        #contact p { margin: 8px 0; }
+
+        @media(max-width: 768px) {
+            #hero h1 { font-size: 1.8rem; }
+            .skills-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="hero">
+        <h1>[ILAGAY ANG PANGALAN MO]</h1>
+        <p>Aspiring IT Student | Web Developer & Tech Enthusiast</p>
+        <p>I build simple and functional digital solutions. Passionate about coding, problem-solving, and continuous learning.</p>
+        <div class="links">
+            <a href="https://github.com/[USERNAME-MO]" target="_blank">GitHub</a>
+            <a href="https://linkedin.com/in/[USERNAME-MO]" target="_blank">LinkedIn</a>
+            <a href="#">My Resume</a>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>📂 My Projects</h2>
+
+        <div class="project-card">
+            <h3>Project 1: Personal Budget Tracker</h3>
+            <p><strong>Problem Solved:</strong> Helps users track daily expenses and visualize spending habits.</p>
+            <p class="tech-stack">Tech Stack: HTML, CSS, JavaScript</p>
+            <p><strong>My Role:</strong> Full development — from design to functionality</p>
+            <div class="links" style="margin-top:10px;">
+                <a href="#">Live Demo</a>
+                <a href="https://github.com/[USERNAME-MO]/budget-tracker" target="_blank">Source Code</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <h3>Project 2: Arduino-based Security Alarm</h3>
+            <p><strong>Problem Solved:</strong> Low-cost motion-sensor alarm system for home security.</p>
+            <p class="tech-stack">Tech Stack: Arduino, C++, Sensors</p>
+            <p><strong>My Role:</strong> Circuit design & programming</p>
+            <div class="links" style="margin-top:10px;">
+                <a href="#">Live Demo</a>
+                <a href="https://github.com/[USERNAME-MO]/arduino-alarm" target="_blank">Source Code</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <h3>Project 3: Simple Portfolio Website</h3>
+            <p><strong>Problem Solved:</strong> Central hub to showcase my skills and projects to potential employers.</p>
+            <p class="tech-stack">Tech Stack: HTML, CSS, GitHub Pages</p>
+            <p><strong>My Role:</strong> Designed & built the entire website</p>
+            <div class="links" style="margin-top:10px;">
+                <a href="#">Live Demo</a>
+                <a href="https://github.com/[USERNAME-MO]/portfolio" target="_blank">Source Code</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>🛠️ Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h4>Languages</h4>
+                <ul>
+                    <li>HTML5 / CSS3</li>
+                    <li>JavaScript</li>
+                    <li>Python</li>
+                    <li>C/C++</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h4>Frameworks</h4>
+                <ul>
+                    <li>Bootstrap</li>
+                    <li>React (basic)</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h4>Databases</h4>
+                <ul>
+                    <li>MySQL</li>
+                    <li>Firebase</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h4>Tools & Platforms</h4>
+                <ul>
+                    <li>Git & GitHub</li>
+                    <li>VS Code</li>
+                    <li>Arduino IDE</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2>🎓 Experience & Credentials</h2>
+        <ul>
+            <li><strong>BS Information Technology</strong> | Current Student</li>
+            <li><strong>Certifications:</strong> Google Digital Garage — Digital Skills</li>
+            <li><strong>Events:</strong> Campus Hackathon Participant</li>
+        </ul>
+    </section>
+
+    <section id="contact">
+        <h2>📬 Get In Touch</h2>
+        <p><strong>Email:</strong> [EMAIL-MO@example.com]</p>
+        <p><strong>Location:</strong> Metro Manila, Philippines</p>
+        <p>Feel free to reach out for collaboration or project inquiries!</p>
+    </section>
+
+</body>
+</html>
